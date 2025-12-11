@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Мой кастомный сервис</title>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 100px; }
+    h1 { color: #2c3e50; }
+    .time { color: #e74c3c; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>🎉 Привет kubernetes!</h1>
+  <p>Эта страница обновлена вручную через ConfigMap.</p>
+  <p>Текущее время: <span id="clock" class="time">--:--:--</span></p>
+
+  <script>
+    function updateTime() {
+      const now = new Date();
+      document.getElementById('clock').textContent = now.toLocaleTimeString('ru-RU');
+    }
+    updateTime();
+    setInterval(updateTime, 1000);
+  </script>
+</body>
+</html>

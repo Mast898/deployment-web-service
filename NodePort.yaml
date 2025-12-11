@@ -1,0 +1,12 @@
+apiVersion: v1 
+kind: Service # тип Service
+metadata: # указываю имя 
+  name: add-nodeport
+spec: # описание 
+  type: NodePort # тип NodePort, его задача указать порт который я пропишу, или он сам автоматически акажет если не укажу какой хочу порт 
+  selector: # ключ значение, имя должно быть совподать с Deployment в labels
+    app: add-web # имя такое же в Deployment
+  ports: # порт 
+  - port: 80 # стандартный порт 
+    targetPort: 80 #стандартный порт 
+    nodePort: 30010 # тут указываешь порт для доступа снаружи
